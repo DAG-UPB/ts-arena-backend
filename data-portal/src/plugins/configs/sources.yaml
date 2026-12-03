@@ -3396,6 +3396,2132 @@ request_groups:
         category: forecast
         subcategory: solar
 
+  # Open-Meteo model values for past hours, for regions without DWD stations: the past part of weather covariates.
+  openmeteo-past:
+    module: src.plugins.data_sources.openmeteo_plugin
+    class: OpenMeteoPlugin
+    schedule: 1 hour
+    request_params:
+      kind: past
+      lookback_hours: 72
+    timeseries:
+    - unique_id: openmeteo_past_temperature_helsinki_1h
+      extract_filter:
+        latitude: 60.17
+        longitude: 24.94
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Helsinki'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Helsinki (Finland; 60.17, 24.94). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_helsinki_1h
+      extract_filter:
+        latitude: 60.17
+        longitude: 24.94
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Helsinki'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Helsinki (Finland; 60.17, 24.94). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_helsinki_1h
+      extract_filter:
+        latitude: 60.17
+        longitude: 24.94
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Helsinki'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Helsinki (Finland; 60.17, 24.94). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_tampere_1h
+      extract_filter:
+        latitude: 61.5
+        longitude: 23.76
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Tampere'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Tampere (Finland; 61.5, 23.76). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_tampere_1h
+      extract_filter:
+        latitude: 61.5
+        longitude: 23.76
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Tampere'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Tampere (Finland; 61.5, 23.76). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_tampere_1h
+      extract_filter:
+        latitude: 61.5
+        longitude: 23.76
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Tampere'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Tampere (Finland; 61.5, 23.76). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_oulu_1h
+      extract_filter:
+        latitude: 65.01
+        longitude: 25.47
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Oulu'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Oulu (Finland; 65.01, 25.47). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_oulu_1h
+      extract_filter:
+        latitude: 65.01
+        longitude: 25.47
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Oulu'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Oulu (Finland; 65.01, 25.47). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_oulu_1h
+      extract_filter:
+        latitude: 65.01
+        longitude: 25.47
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Oulu'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Oulu (Finland; 65.01, 25.47). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_vaasa_1h
+      extract_filter:
+        latitude: 63.1
+        longitude: 21.62
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Vaasa'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Vaasa (Finland; 63.1, 21.62). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_vaasa_1h
+      extract_filter:
+        latitude: 63.1
+        longitude: 21.62
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Vaasa'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Vaasa (Finland; 63.1, 21.62). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_vaasa_1h
+      extract_filter:
+        latitude: 63.1
+        longitude: 21.62
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Vaasa'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Vaasa (Finland; 63.1, 21.62). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_buffalo_1h
+      extract_filter:
+        latitude: 42.89
+        longitude: -78.88
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Buffalo'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Buffalo (New York, NYISO zone WEST; 42.89, -78.88). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_buffalo_1h
+      extract_filter:
+        latitude: 42.89
+        longitude: -78.88
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Buffalo'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Buffalo (New York, NYISO zone WEST; 42.89, -78.88). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_buffalo_1h
+      extract_filter:
+        latitude: 42.89
+        longitude: -78.88
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Buffalo'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Buffalo (New York, NYISO zone WEST; 42.89, -78.88). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_rochester_1h
+      extract_filter:
+        latitude: 43.16
+        longitude: -77.61
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Rochester'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Rochester (New York, NYISO zone GENESE; 43.16, -77.61). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_rochester_1h
+      extract_filter:
+        latitude: 43.16
+        longitude: -77.61
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Rochester'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Rochester (New York, NYISO zone GENESE; 43.16, -77.61). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_rochester_1h
+      extract_filter:
+        latitude: 43.16
+        longitude: -77.61
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Rochester'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Rochester (New York, NYISO zone GENESE; 43.16, -77.61). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_syracuse_1h
+      extract_filter:
+        latitude: 43.05
+        longitude: -76.15
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Syracuse'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Syracuse (New York, NYISO zone CENTRL; 43.05, -76.15). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_syracuse_1h
+      extract_filter:
+        latitude: 43.05
+        longitude: -76.15
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Syracuse'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Syracuse (New York, NYISO zone CENTRL; 43.05, -76.15). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_syracuse_1h
+      extract_filter:
+        latitude: 43.05
+        longitude: -76.15
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Syracuse'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Syracuse (New York, NYISO zone CENTRL; 43.05, -76.15). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_plattsburgh_1h
+      extract_filter:
+        latitude: 44.7
+        longitude: -73.45
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Plattsburgh'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Plattsburgh (New York, NYISO zone NORTH; 44.7, -73.45). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_plattsburgh_1h
+      extract_filter:
+        latitude: 44.7
+        longitude: -73.45
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Plattsburgh'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Plattsburgh (New York, NYISO zone NORTH; 44.7, -73.45). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_plattsburgh_1h
+      extract_filter:
+        latitude: 44.7
+        longitude: -73.45
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Plattsburgh'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Plattsburgh (New York, NYISO zone NORTH; 44.7, -73.45). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_utica_1h
+      extract_filter:
+        latitude: 43.1
+        longitude: -75.23
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Utica'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Utica (New York, NYISO zone MHK VL; 43.1, -75.23). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_utica_1h
+      extract_filter:
+        latitude: 43.1
+        longitude: -75.23
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Utica'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Utica (New York, NYISO zone MHK VL; 43.1, -75.23). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_utica_1h
+      extract_filter:
+        latitude: 43.1
+        longitude: -75.23
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Utica'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Utica (New York, NYISO zone MHK VL; 43.1, -75.23). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_albany_1h
+      extract_filter:
+        latitude: 42.65
+        longitude: -73.76
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Albany'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Albany (New York, NYISO zone CAPITL; 42.65, -73.76). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_albany_1h
+      extract_filter:
+        latitude: 42.65
+        longitude: -73.76
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Albany'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Albany (New York, NYISO zone CAPITL; 42.65, -73.76). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_albany_1h
+      extract_filter:
+        latitude: 42.65
+        longitude: -73.76
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Albany'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Albany (New York, NYISO zone CAPITL; 42.65, -73.76). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_poughkeepsie_1h
+      extract_filter:
+        latitude: 41.7
+        longitude: -73.92
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Poughkeepsie'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Poughkeepsie (New York, NYISO zone HUD VL; 41.7, -73.92). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_poughkeepsie_1h
+      extract_filter:
+        latitude: 41.7
+        longitude: -73.92
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Poughkeepsie'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Poughkeepsie (New York, NYISO zone HUD VL; 41.7, -73.92). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_poughkeepsie_1h
+      extract_filter:
+        latitude: 41.7
+        longitude: -73.92
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Poughkeepsie'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Poughkeepsie (New York, NYISO zone HUD VL; 41.7, -73.92). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_millwood_1h
+      extract_filter:
+        latitude: 41.2
+        longitude: -73.8
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Millwood'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Millwood (New York, NYISO zone MILLWD; 41.2, -73.8). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_millwood_1h
+      extract_filter:
+        latitude: 41.2
+        longitude: -73.8
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Millwood'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Millwood (New York, NYISO zone MILLWD; 41.2, -73.8). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_millwood_1h
+      extract_filter:
+        latitude: 41.2
+        longitude: -73.8
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Millwood'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Millwood (New York, NYISO zone MILLWD; 41.2, -73.8). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_yonkers_1h
+      extract_filter:
+        latitude: 40.93
+        longitude: -73.9
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Yonkers'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Yonkers (New York, NYISO zone DUNWOD; 40.93, -73.9). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_yonkers_1h
+      extract_filter:
+        latitude: 40.93
+        longitude: -73.9
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Yonkers'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Yonkers (New York, NYISO zone DUNWOD; 40.93, -73.9). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_yonkers_1h
+      extract_filter:
+        latitude: 40.93
+        longitude: -73.9
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Yonkers'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Yonkers (New York, NYISO zone DUNWOD; 40.93, -73.9). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_new_york_city_1h
+      extract_filter:
+        latitude: 40.71
+        longitude: -74.01
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature New York City'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at New York City (New York, NYISO zone N.Y.C.; 40.71, -74.01). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_new_york_city_1h
+      extract_filter:
+        latitude: 40.71
+        longitude: -74.01
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m New York City'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at New York City (New York, NYISO zone N.Y.C.; 40.71, -74.01). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_new_york_city_1h
+      extract_filter:
+        latitude: 40.71
+        longitude: -74.01
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar New York City'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at New York City (New York, NYISO zone N.Y.C.; 40.71, -74.01). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_islip_1h
+      extract_filter:
+        latitude: 40.73
+        longitude: -73.21
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Islip'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Islip (New York, NYISO zone LONGIL; 40.73, -73.21). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_islip_1h
+      extract_filter:
+        latitude: 40.73
+        longitude: -73.21
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Islip'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Islip (New York, NYISO zone LONGIL; 40.73, -73.21). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_islip_1h
+      extract_filter:
+        latitude: 40.73
+        longitude: -73.21
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Islip'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Islip (New York, NYISO zone LONGIL; 40.73, -73.21). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_los_angeles_1h
+      extract_filter:
+        latitude: 34.05
+        longitude: -118.24
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Los Angeles'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Los Angeles (California; 34.05, -118.24). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_los_angeles_1h
+      extract_filter:
+        latitude: 34.05
+        longitude: -118.24
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Los Angeles'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Los Angeles (California; 34.05, -118.24). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_los_angeles_1h
+      extract_filter:
+        latitude: 34.05
+        longitude: -118.24
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Los Angeles'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Los Angeles (California; 34.05, -118.24). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_san_diego_1h
+      extract_filter:
+        latitude: 32.72
+        longitude: -117.16
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature San Diego'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at San Diego (California; 32.72, -117.16). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_san_diego_1h
+      extract_filter:
+        latitude: 32.72
+        longitude: -117.16
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m San Diego'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at San Diego (California; 32.72, -117.16). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_san_diego_1h
+      extract_filter:
+        latitude: 32.72
+        longitude: -117.16
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar San Diego'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at San Diego (California; 32.72, -117.16). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_san_francisco_1h
+      extract_filter:
+        latitude: 37.77
+        longitude: -122.42
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature San Francisco'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at San Francisco (California; 37.77, -122.42). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_san_francisco_1h
+      extract_filter:
+        latitude: 37.77
+        longitude: -122.42
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m San Francisco'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at San Francisco (California; 37.77, -122.42). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_san_francisco_1h
+      extract_filter:
+        latitude: 37.77
+        longitude: -122.42
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar San Francisco'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at San Francisco (California; 37.77, -122.42). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_sacramento_1h
+      extract_filter:
+        latitude: 38.58
+        longitude: -121.49
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Sacramento'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Sacramento (California; 38.58, -121.49). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_sacramento_1h
+      extract_filter:
+        latitude: 38.58
+        longitude: -121.49
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Sacramento'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Sacramento (California; 38.58, -121.49). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_sacramento_1h
+      extract_filter:
+        latitude: 38.58
+        longitude: -121.49
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Sacramento'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Sacramento (California; 38.58, -121.49). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_fresno_1h
+      extract_filter:
+        latitude: 36.74
+        longitude: -119.79
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Fresno'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Fresno (California; 36.74, -119.79). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_fresno_1h
+      extract_filter:
+        latitude: 36.74
+        longitude: -119.79
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Fresno'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Fresno (California; 36.74, -119.79). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_fresno_1h
+      extract_filter:
+        latitude: 36.74
+        longitude: -119.79
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Fresno'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Fresno (California; 36.74, -119.79). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_tehachapi_1h
+      extract_filter:
+        latitude: 35.13
+        longitude: -118.45
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Tehachapi'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Tehachapi (California; 35.13, -118.45). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_tehachapi_1h
+      extract_filter:
+        latitude: 35.13
+        longitude: -118.45
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Tehachapi'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Tehachapi (California; 35.13, -118.45). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_tehachapi_1h
+      extract_filter:
+        latitude: 35.13
+        longitude: -118.45
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Tehachapi'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Tehachapi (California; 35.13, -118.45). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_vienna_1h
+      extract_filter:
+        latitude: 48.21
+        longitude: 16.37
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Vienna'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Vienna (Austria; 48.21, 16.37). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_vienna_1h
+      extract_filter:
+        latitude: 48.21
+        longitude: 16.37
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Vienna'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Vienna (Austria; 48.21, 16.37). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_vienna_1h
+      extract_filter:
+        latitude: 48.21
+        longitude: 16.37
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Vienna'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Vienna (Austria; 48.21, 16.37). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_linz_1h
+      extract_filter:
+        latitude: 48.31
+        longitude: 14.29
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Linz'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Linz (Austria; 48.31, 14.29). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_linz_1h
+      extract_filter:
+        latitude: 48.31
+        longitude: 14.29
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Linz'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Linz (Austria; 48.31, 14.29). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_linz_1h
+      extract_filter:
+        latitude: 48.31
+        longitude: 14.29
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Linz'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Linz (Austria; 48.31, 14.29). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_graz_1h
+      extract_filter:
+        latitude: 47.07
+        longitude: 15.44
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Graz'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Graz (Austria; 47.07, 15.44). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_graz_1h
+      extract_filter:
+        latitude: 47.07
+        longitude: 15.44
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Graz'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Graz (Austria; 47.07, 15.44). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_graz_1h
+      extract_filter:
+        latitude: 47.07
+        longitude: 15.44
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Graz'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Graz (Austria; 47.07, 15.44). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_innsbruck_1h
+      extract_filter:
+        latitude: 47.27
+        longitude: 11.39
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Innsbruck'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Innsbruck (Austria; 47.27, 11.39). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_innsbruck_1h
+      extract_filter:
+        latitude: 47.27
+        longitude: 11.39
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Innsbruck'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Innsbruck (Austria; 47.27, 11.39). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_innsbruck_1h
+      extract_filter:
+        latitude: 47.27
+        longitude: 11.39
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Innsbruck'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Innsbruck (Austria; 47.27, 11.39). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+    - unique_id: openmeteo_past_temperature_luxembourg_1h
+      extract_filter:
+        latitude: 49.61
+        longitude: 6.13
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo model past: temperature Luxembourg'
+        description: 'Air temperature 2 m above ground, model value for a past hour (not a station measurement) at Luxembourg (Luxembourg; 49.61, 6.13). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: temperature
+    - unique_id: openmeteo_past_wind_speed_100m_luxembourg_1h
+      extract_filter:
+        latitude: 49.61
+        longitude: 6.13
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo model past: wind speed 100 m Luxembourg'
+        description: 'Wind speed 100 m above ground, model value for a past hour (not a station measurement) at Luxembourg (Luxembourg; 49.61, 6.13). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: wind_speed
+    - unique_id: openmeteo_past_solar_luxembourg_1h
+      extract_filter:
+        latitude: 49.61
+        longitude: 6.13
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo model past: solar Luxembourg'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model value for a past hour (not a station measurement) at Luxembourg (Luxembourg; 49.61, 6.13). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        imputation_policy: none
+        category: model_past
+        subcategory: solar
+
+  # Open-Meteo forecasts for the same points: the future part (fc_ prefix). Each run stores the latest forecast to +horizon_hours.
+  openmeteo-forecast:
+    module: src.plugins.data_sources.openmeteo_plugin
+    class: OpenMeteoPlugin
+    schedule: 30 minutes
+    request_params:
+      kind: forecast
+      horizon_hours: 48
+    timeseries:
+    - unique_id: fc_openmeteo_temperature_helsinki_1h
+      extract_filter:
+        latitude: 60.17
+        longitude: 24.94
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Helsinki'
+        description: 'Air temperature 2 m above ground, model forecast at Helsinki (Finland; 60.17, 24.94). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_helsinki_1h
+      extract_filter:
+        latitude: 60.17
+        longitude: 24.94
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Helsinki'
+        description: 'Wind speed 100 m above ground, model forecast at Helsinki (Finland; 60.17, 24.94). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_helsinki_1h
+      extract_filter:
+        latitude: 60.17
+        longitude: 24.94
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Helsinki'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Helsinki (Finland; 60.17, 24.94). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_tampere_1h
+      extract_filter:
+        latitude: 61.5
+        longitude: 23.76
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Tampere'
+        description: 'Air temperature 2 m above ground, model forecast at Tampere (Finland; 61.5, 23.76). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_tampere_1h
+      extract_filter:
+        latitude: 61.5
+        longitude: 23.76
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Tampere'
+        description: 'Wind speed 100 m above ground, model forecast at Tampere (Finland; 61.5, 23.76). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_tampere_1h
+      extract_filter:
+        latitude: 61.5
+        longitude: 23.76
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Tampere'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Tampere (Finland; 61.5, 23.76). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_oulu_1h
+      extract_filter:
+        latitude: 65.01
+        longitude: 25.47
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Oulu'
+        description: 'Air temperature 2 m above ground, model forecast at Oulu (Finland; 65.01, 25.47). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_oulu_1h
+      extract_filter:
+        latitude: 65.01
+        longitude: 25.47
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Oulu'
+        description: 'Wind speed 100 m above ground, model forecast at Oulu (Finland; 65.01, 25.47). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_oulu_1h
+      extract_filter:
+        latitude: 65.01
+        longitude: 25.47
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Oulu'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Oulu (Finland; 65.01, 25.47). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_vaasa_1h
+      extract_filter:
+        latitude: 63.1
+        longitude: 21.62
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Vaasa'
+        description: 'Air temperature 2 m above ground, model forecast at Vaasa (Finland; 63.1, 21.62). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_vaasa_1h
+      extract_filter:
+        latitude: 63.1
+        longitude: 21.62
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Vaasa'
+        description: 'Wind speed 100 m above ground, model forecast at Vaasa (Finland; 63.1, 21.62). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_vaasa_1h
+      extract_filter:
+        latitude: 63.1
+        longitude: 21.62
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Vaasa'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Vaasa (Finland; 63.1, 21.62). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_buffalo_1h
+      extract_filter:
+        latitude: 42.89
+        longitude: -78.88
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Buffalo'
+        description: 'Air temperature 2 m above ground, model forecast at Buffalo (New York, NYISO zone WEST; 42.89, -78.88). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_buffalo_1h
+      extract_filter:
+        latitude: 42.89
+        longitude: -78.88
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Buffalo'
+        description: 'Wind speed 100 m above ground, model forecast at Buffalo (New York, NYISO zone WEST; 42.89, -78.88). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_buffalo_1h
+      extract_filter:
+        latitude: 42.89
+        longitude: -78.88
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Buffalo'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Buffalo (New York, NYISO zone WEST; 42.89, -78.88). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_rochester_1h
+      extract_filter:
+        latitude: 43.16
+        longitude: -77.61
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Rochester'
+        description: 'Air temperature 2 m above ground, model forecast at Rochester (New York, NYISO zone GENESE; 43.16, -77.61). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_rochester_1h
+      extract_filter:
+        latitude: 43.16
+        longitude: -77.61
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Rochester'
+        description: 'Wind speed 100 m above ground, model forecast at Rochester (New York, NYISO zone GENESE; 43.16, -77.61). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_rochester_1h
+      extract_filter:
+        latitude: 43.16
+        longitude: -77.61
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Rochester'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Rochester (New York, NYISO zone GENESE; 43.16, -77.61). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_syracuse_1h
+      extract_filter:
+        latitude: 43.05
+        longitude: -76.15
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Syracuse'
+        description: 'Air temperature 2 m above ground, model forecast at Syracuse (New York, NYISO zone CENTRL; 43.05, -76.15). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_syracuse_1h
+      extract_filter:
+        latitude: 43.05
+        longitude: -76.15
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Syracuse'
+        description: 'Wind speed 100 m above ground, model forecast at Syracuse (New York, NYISO zone CENTRL; 43.05, -76.15). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_syracuse_1h
+      extract_filter:
+        latitude: 43.05
+        longitude: -76.15
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Syracuse'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Syracuse (New York, NYISO zone CENTRL; 43.05, -76.15). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_plattsburgh_1h
+      extract_filter:
+        latitude: 44.7
+        longitude: -73.45
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Plattsburgh'
+        description: 'Air temperature 2 m above ground, model forecast at Plattsburgh (New York, NYISO zone NORTH; 44.7, -73.45). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_plattsburgh_1h
+      extract_filter:
+        latitude: 44.7
+        longitude: -73.45
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Plattsburgh'
+        description: 'Wind speed 100 m above ground, model forecast at Plattsburgh (New York, NYISO zone NORTH; 44.7, -73.45). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_plattsburgh_1h
+      extract_filter:
+        latitude: 44.7
+        longitude: -73.45
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Plattsburgh'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Plattsburgh (New York, NYISO zone NORTH; 44.7, -73.45). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_utica_1h
+      extract_filter:
+        latitude: 43.1
+        longitude: -75.23
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Utica'
+        description: 'Air temperature 2 m above ground, model forecast at Utica (New York, NYISO zone MHK VL; 43.1, -75.23). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_utica_1h
+      extract_filter:
+        latitude: 43.1
+        longitude: -75.23
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Utica'
+        description: 'Wind speed 100 m above ground, model forecast at Utica (New York, NYISO zone MHK VL; 43.1, -75.23). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_utica_1h
+      extract_filter:
+        latitude: 43.1
+        longitude: -75.23
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Utica'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Utica (New York, NYISO zone MHK VL; 43.1, -75.23). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_albany_1h
+      extract_filter:
+        latitude: 42.65
+        longitude: -73.76
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Albany'
+        description: 'Air temperature 2 m above ground, model forecast at Albany (New York, NYISO zone CAPITL; 42.65, -73.76). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_albany_1h
+      extract_filter:
+        latitude: 42.65
+        longitude: -73.76
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Albany'
+        description: 'Wind speed 100 m above ground, model forecast at Albany (New York, NYISO zone CAPITL; 42.65, -73.76). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_albany_1h
+      extract_filter:
+        latitude: 42.65
+        longitude: -73.76
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Albany'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Albany (New York, NYISO zone CAPITL; 42.65, -73.76). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_poughkeepsie_1h
+      extract_filter:
+        latitude: 41.7
+        longitude: -73.92
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Poughkeepsie'
+        description: 'Air temperature 2 m above ground, model forecast at Poughkeepsie (New York, NYISO zone HUD VL; 41.7, -73.92). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_poughkeepsie_1h
+      extract_filter:
+        latitude: 41.7
+        longitude: -73.92
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Poughkeepsie'
+        description: 'Wind speed 100 m above ground, model forecast at Poughkeepsie (New York, NYISO zone HUD VL; 41.7, -73.92). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_poughkeepsie_1h
+      extract_filter:
+        latitude: 41.7
+        longitude: -73.92
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Poughkeepsie'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Poughkeepsie (New York, NYISO zone HUD VL; 41.7, -73.92). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_millwood_1h
+      extract_filter:
+        latitude: 41.2
+        longitude: -73.8
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Millwood'
+        description: 'Air temperature 2 m above ground, model forecast at Millwood (New York, NYISO zone MILLWD; 41.2, -73.8). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_millwood_1h
+      extract_filter:
+        latitude: 41.2
+        longitude: -73.8
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Millwood'
+        description: 'Wind speed 100 m above ground, model forecast at Millwood (New York, NYISO zone MILLWD; 41.2, -73.8). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_millwood_1h
+      extract_filter:
+        latitude: 41.2
+        longitude: -73.8
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Millwood'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Millwood (New York, NYISO zone MILLWD; 41.2, -73.8). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_yonkers_1h
+      extract_filter:
+        latitude: 40.93
+        longitude: -73.9
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Yonkers'
+        description: 'Air temperature 2 m above ground, model forecast at Yonkers (New York, NYISO zone DUNWOD; 40.93, -73.9). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_yonkers_1h
+      extract_filter:
+        latitude: 40.93
+        longitude: -73.9
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Yonkers'
+        description: 'Wind speed 100 m above ground, model forecast at Yonkers (New York, NYISO zone DUNWOD; 40.93, -73.9). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_yonkers_1h
+      extract_filter:
+        latitude: 40.93
+        longitude: -73.9
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Yonkers'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Yonkers (New York, NYISO zone DUNWOD; 40.93, -73.9). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_new_york_city_1h
+      extract_filter:
+        latitude: 40.71
+        longitude: -74.01
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature New York City'
+        description: 'Air temperature 2 m above ground, model forecast at New York City (New York, NYISO zone N.Y.C.; 40.71, -74.01). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_new_york_city_1h
+      extract_filter:
+        latitude: 40.71
+        longitude: -74.01
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m New York City'
+        description: 'Wind speed 100 m above ground, model forecast at New York City (New York, NYISO zone N.Y.C.; 40.71, -74.01). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_new_york_city_1h
+      extract_filter:
+        latitude: 40.71
+        longitude: -74.01
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar New York City'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at New York City (New York, NYISO zone N.Y.C.; 40.71, -74.01). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_islip_1h
+      extract_filter:
+        latitude: 40.73
+        longitude: -73.21
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Islip'
+        description: 'Air temperature 2 m above ground, model forecast at Islip (New York, NYISO zone LONGIL; 40.73, -73.21). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_islip_1h
+      extract_filter:
+        latitude: 40.73
+        longitude: -73.21
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Islip'
+        description: 'Wind speed 100 m above ground, model forecast at Islip (New York, NYISO zone LONGIL; 40.73, -73.21). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_islip_1h
+      extract_filter:
+        latitude: 40.73
+        longitude: -73.21
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Islip'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Islip (New York, NYISO zone LONGIL; 40.73, -73.21). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_los_angeles_1h
+      extract_filter:
+        latitude: 34.05
+        longitude: -118.24
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Los Angeles'
+        description: 'Air temperature 2 m above ground, model forecast at Los Angeles (California; 34.05, -118.24). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_los_angeles_1h
+      extract_filter:
+        latitude: 34.05
+        longitude: -118.24
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Los Angeles'
+        description: 'Wind speed 100 m above ground, model forecast at Los Angeles (California; 34.05, -118.24). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_los_angeles_1h
+      extract_filter:
+        latitude: 34.05
+        longitude: -118.24
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Los Angeles'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Los Angeles (California; 34.05, -118.24). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_san_diego_1h
+      extract_filter:
+        latitude: 32.72
+        longitude: -117.16
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature San Diego'
+        description: 'Air temperature 2 m above ground, model forecast at San Diego (California; 32.72, -117.16). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_san_diego_1h
+      extract_filter:
+        latitude: 32.72
+        longitude: -117.16
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m San Diego'
+        description: 'Wind speed 100 m above ground, model forecast at San Diego (California; 32.72, -117.16). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_san_diego_1h
+      extract_filter:
+        latitude: 32.72
+        longitude: -117.16
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar San Diego'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at San Diego (California; 32.72, -117.16). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_san_francisco_1h
+      extract_filter:
+        latitude: 37.77
+        longitude: -122.42
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature San Francisco'
+        description: 'Air temperature 2 m above ground, model forecast at San Francisco (California; 37.77, -122.42). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_san_francisco_1h
+      extract_filter:
+        latitude: 37.77
+        longitude: -122.42
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m San Francisco'
+        description: 'Wind speed 100 m above ground, model forecast at San Francisco (California; 37.77, -122.42). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_san_francisco_1h
+      extract_filter:
+        latitude: 37.77
+        longitude: -122.42
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar San Francisco'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at San Francisco (California; 37.77, -122.42). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_sacramento_1h
+      extract_filter:
+        latitude: 38.58
+        longitude: -121.49
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Sacramento'
+        description: 'Air temperature 2 m above ground, model forecast at Sacramento (California; 38.58, -121.49). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_sacramento_1h
+      extract_filter:
+        latitude: 38.58
+        longitude: -121.49
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Sacramento'
+        description: 'Wind speed 100 m above ground, model forecast at Sacramento (California; 38.58, -121.49). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_sacramento_1h
+      extract_filter:
+        latitude: 38.58
+        longitude: -121.49
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Sacramento'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Sacramento (California; 38.58, -121.49). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_fresno_1h
+      extract_filter:
+        latitude: 36.74
+        longitude: -119.79
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Fresno'
+        description: 'Air temperature 2 m above ground, model forecast at Fresno (California; 36.74, -119.79). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_fresno_1h
+      extract_filter:
+        latitude: 36.74
+        longitude: -119.79
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Fresno'
+        description: 'Wind speed 100 m above ground, model forecast at Fresno (California; 36.74, -119.79). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_fresno_1h
+      extract_filter:
+        latitude: 36.74
+        longitude: -119.79
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Fresno'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Fresno (California; 36.74, -119.79). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_tehachapi_1h
+      extract_filter:
+        latitude: 35.13
+        longitude: -118.45
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Tehachapi'
+        description: 'Air temperature 2 m above ground, model forecast at Tehachapi (California; 35.13, -118.45). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_tehachapi_1h
+      extract_filter:
+        latitude: 35.13
+        longitude: -118.45
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Tehachapi'
+        description: 'Wind speed 100 m above ground, model forecast at Tehachapi (California; 35.13, -118.45). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_tehachapi_1h
+      extract_filter:
+        latitude: 35.13
+        longitude: -118.45
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Tehachapi'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Tehachapi (California; 35.13, -118.45). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_vienna_1h
+      extract_filter:
+        latitude: 48.21
+        longitude: 16.37
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Vienna'
+        description: 'Air temperature 2 m above ground, model forecast at Vienna (Austria; 48.21, 16.37). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_vienna_1h
+      extract_filter:
+        latitude: 48.21
+        longitude: 16.37
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Vienna'
+        description: 'Wind speed 100 m above ground, model forecast at Vienna (Austria; 48.21, 16.37). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_vienna_1h
+      extract_filter:
+        latitude: 48.21
+        longitude: 16.37
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Vienna'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Vienna (Austria; 48.21, 16.37). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_linz_1h
+      extract_filter:
+        latitude: 48.31
+        longitude: 14.29
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Linz'
+        description: 'Air temperature 2 m above ground, model forecast at Linz (Austria; 48.31, 14.29). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_linz_1h
+      extract_filter:
+        latitude: 48.31
+        longitude: 14.29
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Linz'
+        description: 'Wind speed 100 m above ground, model forecast at Linz (Austria; 48.31, 14.29). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_linz_1h
+      extract_filter:
+        latitude: 48.31
+        longitude: 14.29
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Linz'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Linz (Austria; 48.31, 14.29). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_graz_1h
+      extract_filter:
+        latitude: 47.07
+        longitude: 15.44
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Graz'
+        description: 'Air temperature 2 m above ground, model forecast at Graz (Austria; 47.07, 15.44). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_graz_1h
+      extract_filter:
+        latitude: 47.07
+        longitude: 15.44
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Graz'
+        description: 'Wind speed 100 m above ground, model forecast at Graz (Austria; 47.07, 15.44). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_graz_1h
+      extract_filter:
+        latitude: 47.07
+        longitude: 15.44
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Graz'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Graz (Austria; 47.07, 15.44). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_innsbruck_1h
+      extract_filter:
+        latitude: 47.27
+        longitude: 11.39
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Innsbruck'
+        description: 'Air temperature 2 m above ground, model forecast at Innsbruck (Austria; 47.27, 11.39). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_innsbruck_1h
+      extract_filter:
+        latitude: 47.27
+        longitude: 11.39
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Innsbruck'
+        description: 'Wind speed 100 m above ground, model forecast at Innsbruck (Austria; 47.27, 11.39). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_innsbruck_1h
+      extract_filter:
+        latitude: 47.27
+        longitude: 11.39
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Innsbruck'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Innsbruck (Austria; 47.27, 11.39). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+    - unique_id: fc_openmeteo_temperature_luxembourg_1h
+      extract_filter:
+        latitude: 49.61
+        longitude: 6.13
+        field: temperature_2m
+      metadata:
+        name: 'Open-Meteo forecast: temperature Luxembourg'
+        description: 'Air temperature 2 m above ground, model forecast at Luxembourg (Luxembourg; 49.61, 6.13). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: °C
+        domain: weather
+        category: forecast
+        subcategory: temperature
+    - unique_id: fc_openmeteo_wind_speed_100m_luxembourg_1h
+      extract_filter:
+        latitude: 49.61
+        longitude: 6.13
+        field: wind_speed_100m
+      metadata:
+        name: 'Open-Meteo forecast: wind speed 100 m Luxembourg'
+        description: 'Wind speed 100 m above ground, model forecast at Luxembourg (Luxembourg; 49.61, 6.13). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: km/h
+        domain: weather
+        category: forecast
+        subcategory: wind_speed
+    - unique_id: fc_openmeteo_solar_luxembourg_1h
+      extract_filter:
+        latitude: 49.61
+        longitude: 6.13
+        field: shortwave_radiation
+      metadata:
+        name: 'Open-Meteo forecast: solar Luxembourg'
+        description: 'Shortwave solar radiation on a horizontal plane, mean over the previous hour, model forecast at Luxembourg (Luxembourg; 49.61, 6.13). Weather data by Open-Meteo.com, CC BY 4.0.'
+        frequency: 1 hour
+        unit: W/m²
+        domain: weather
+        category: forecast
+        subcategory: solar
+
 timeseries:
   electricity_biomass_power_plant_generation_BZ_AT_quarterhour_4066:
     module: src.plugins.data_sources.smard_plugin
