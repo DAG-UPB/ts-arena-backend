@@ -113,7 +113,7 @@ def test_toy_has_18_pairs_with_their_weights():
             expected.append((k, a, b, w, w * errs[b] / (errs[a] + errs[b])))
     got = sorted(zip(pairs.day, pairs.i, pairs.j, pairs.w, pairs.wy, strict=True))
     assert [g[:3] for g in got] == [e[:3] for e in expected]
-    assert [g[3:] for g in got] == pytest.approx([e[3:] for e in expected])
+    assert [x for g in got for x in g[3:]] == pytest.approx([x for e in expected for x in e[3:]])
     assert [e[3] for e in expected].count(1.0) == 6 and [e[3] for e in expected].count(0.5) == 12
 
 
@@ -311,7 +311,7 @@ def test_beta_divides_the_fitted_strengths():
         theta = np.array([rows[m].theta for m in range(len(truth))])
         assert theta == pytest.approx(truth - truth.mean(), abs=1e-6)
         assert method["beta"] == beta
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="beta must be positive"):
         build(tasks, monday, beta=0.0)
 
 
@@ -334,7 +334,7 @@ def test_beta_scales_every_quantity_on_the_strength_axis():
 
 def test_fit_raises_instead_of_returning_an_unconverged_result(monkeypatch):
     monkeypatch.setattr(arena, "MAX_ITER", 1)
-    with pytest.raises(ArenaScoreFitError):
+    with pytest.raises(ArenaScoreFitError, match="no convergence in 1 iterations"):
         rate(TOY)
 
 
@@ -695,16 +695,18 @@ def test_tasks_with_a_single_model_carry_no_information():
 
 
 def test_pair_sums_reject_inconsistent_input():
-    with pytest.raises(ValueError):
-        arena.pair_sums([1, 1], [1, 1], [A, A], [1.0, 2.0], [1, 1], [0, 0])  # duplicate row
-    with pytest.raises(ValueError):
-        arena.pair_sums([1, 1], [1, 1], [A, B], [1.0, 2.0], [1, 1], [0, 1])  # one task on two days
-    with pytest.raises(ValueError):
-        arena.pair_sums([1, 1], [1, 1], [A, B], [1.0, -2.0], [1, 1], [0, 0])  # negative error
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"duplicate \(round, series, model\) row"):
+        arena.pair_sums([1, 1], [1, 1], [A, A], [1.0, 2.0], [1, 1], [0, 0])
+    with pytest.raises(ValueError, match="rows of one task must share the same day"):
+        arena.pair_sums([1, 1], [1, 1], [A, B], [1.0, 2.0], [1, 1], [0, 1])
+    with pytest.raises(ValueError, match="err must be finite and >= 0"):
+        arena.pair_sums([1, 1], [1, 1], [A, B], [1.0, -2.0], [1, 1], [0, 0])
+    with pytest.raises(ValueError, match="err must be finite and >= 0"):
         arena.pair_sums([1, 1], [1, 1], [A, B], [1.0, float("nan")], [1, 1], [0, 0])
-    with pytest.raises(ValueError):
-        arena.pair_sums([1], [1, 1], [A], [1.0], [1], [0])  # lengths differ
+    with pytest.raises(ValueError, match="one-dimensional and of equal length"):
+        arena.pair_sums([1], [1, 1], [A], [1.0], [1], [0])
+    with np.errstate(over="ignore"), pytest.raises(ValueError, match=r"err \*\* beta overflows"):
+        arena.pair_sums([1, 1], [1, 1], [A, B], [1e200, 1.0], [1, 1], [0, 0], beta=2.0)
 
 
 def test_empty_input_gives_empty_pair_sums_and_null_rows():
@@ -760,7 +762,7 @@ def test_combining_definitions_equals_one_call_on_all_rows():
         assert getattr(joined, field).tolist() == getattr(whole, field).tolist()
     for field in ("w", "wy"):
         assert getattr(joined, field) == pytest.approx(getattr(whole, field), abs=1e-12)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="different beta"):
         arena.combine_pair_sums([whole, build(tasks, monday, beta=2.0)])
     assert arena.combine_pair_sums([]).n_pairs == 0
 
@@ -884,7 +886,7 @@ def test_rounds_without_tasks_count_as_seen_but_not_in_the_ratio():
     cov = arena.coverage([(1, 1, 0, 2), (2, 2, 1, 0)], [(1, 1, "m", 2)])
     assert cov["m"] == Coverage(True, 1.0)
     assert arena.coverage([], []) == {}
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="unknown round"):
         arena.coverage([(1, 1, 0, 2)], [(1, 9, "m", 1)])
 
 
@@ -892,7 +894,7 @@ def test_a_round_without_full_count_tasks_still_marks_the_join():
     rounds = [(1, 1, 0, 2), (1, 2, 1, 2)]
     assert arena.coverage(rounds, [(1, 1, "m", 0), (1, 2, "m", 2)])["m"] == Coverage(True, 0.5)
     assert arena.coverage(rounds, [(1, 1, "m", 0)])["m"] == Coverage(False, 0.0)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="negative task count"):
         arena.coverage(rounds, [(1, 1, "m", -1)])
 
 
@@ -921,9 +923,9 @@ def test_a_low_coverage_model_is_flagged_unranked_and_stays_in_the_fit():
 
 def test_rate_scope_checks_its_inputs():
     pairs = build(TOY)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="pairs refer to models that are not in `models`"):
         arena.rate_scope(pairs, [A, B], all_covered([A, B, C]))
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="`covered` needs an entry for every model"):
         arena.rate_scope(pairs, [A, B, C], all_covered([A, B]))
 
 
@@ -980,9 +982,102 @@ def test_without_a_reference_the_zero_point_is_the_mean():
 
 
 def test_a_reference_missing_from_the_fitted_group_fails_the_scope():
-    with pytest.raises(ArenaScoreFitError):
+    with pytest.raises(ArenaScoreFitError, match="reference -1 is not in the fitted group"):
         rate_ref(TOY)
-    with pytest.raises(ArenaScoreFitError):
+    with pytest.raises(ArenaScoreFitError, match="reference -1 is not in the fitted group"):
         rate_ref(TOY + [(6, LOAD, {5: 50, NAIVE: 100})])
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="the reference must not be in `models`"):
         arena.rate_scope(build(toy_with_naive()), [NAIVE, A, B, C], all_covered([NAIVE, A, B, C]), reference=NAIVE)
+
+
+# ---------------------------------------------------------------- gaps found by mutation testing
+
+
+def test_empty_pair_sums_keep_beta_and_dtypes():
+    for pairs in (arena.pair_sums([], [], [], [], [], [], beta=2.0),
+                  build([(1, LOAD, {A: 1.0}), (1, BIKES, {B: 2.0})], beta=2.0)):
+        assert pairs.beta == 2.0
+        assert pairs.day.dtype == pairs.i.dtype == pairs.j.dtype == np.int64
+        assert pairs.w.dtype == pairs.wy.dtype == np.float64
+        assert pairs.w.shape == pairs.wy.shape == (0,)
+
+
+def test_an_empty_scope_reports_a_zeroed_method():
+    rating = arena.rate_scope(arena.pair_sums([], [], [], [], [], []), [A, B], all_covered([A, B]))
+    method = rating.method
+    assert (method["circle_days"], method["refits_split"], method["refits_unanchored"]) == (0, 0, 0)
+    assert (method["refit_max_grad"], method["fit_max_grad"]) == (0.0, 0.0)
+    assert (method["pool_size"], method["anchor_size"], method["anchor_min_weeks"]) == (0, 0, None)
+    assert (method["n_fitted"], method["sigma_week"], method["rho"]) == (0, None, None)
+    for row in rating.models:
+        assert (row.boot_refits, row.provisional, row.weeks) == (0, False, 0)
+
+
+def test_method_records_its_constants_and_skipped_pairs():
+    _, method = rate(TOY + [(6, LOAD, {A: (1.0, 12), B: 2.0})])
+    assert (method["points_per_unit"], method["long_record_weeks"]) == (POINTS_PER_UNIT, 26)
+    assert (method["skipped_points"], method["skipped_zero"]) == (1, 0)
+
+
+def test_sigma_week_points_divide_by_beta():
+    rng = np.random.default_rng(17)
+    tasks = synthetic(rng, np.array([0.5, 0.0, -0.3, 0.2]), weeks=30, series=4, miss=0.2, noise=0.5)
+    _, method = rate(tasks, day_of=monday, beta=2.0, n_boot=0)
+    assert method["sigma_week_points"] == pytest.approx(POINTS_PER_UNIT * method["sigma_week"])
+
+
+def test_toy_refits_never_split():
+    _, method = rate(TOY)
+    assert (method["refits_split"], method["refits_unanchored"]) == (0, 0)
+
+
+def test_disconnected_rows_have_no_refits_and_are_not_provisional():
+    rows, _ = rate(TOY + [(6, LOAD, {5: 50, 6: 100})])
+    for m in (5, 6):
+        assert rows[m].boot_refits == 0 and rows[m].provisional is False
+
+
+def test_numpy_model_ids_come_back_as_python_ints():
+    pairs = build(TOY)
+    models = np.array([A, B, C], dtype=np.int64)
+    rating = arena.rate_scope(pairs, models, all_covered([A, B, C]), n_boot=0)
+    assert [type(row.model_id) for row in rating.models] == [int, int, int]
+
+
+def test_exactly_20_refits_are_enough_for_bootstrap_bounds():
+    # every 28-day block covers exactly one toy round, so A and B are in every refit
+    rows, _ = rate(TOY, n_boot=arena.MIN_PRESENT_REFITS)
+    for m in (A, B):
+        assert rows[m].boot_refits == arena.MIN_PRESENT_REFITS and rows[m].boot_lower is not None
+
+
+def test_no_pool_means_pool_size_zero():
+    _, method = rate([(0, s, {A: 1.0 + s, B: 2.0, C: 1.5}) for s in range(3)])
+    assert (method["pool_size"], method["pool_min_weeks"]) == (0, None)
+
+
+def test_rho_is_kept_when_the_pooled_deviations_are_small():
+    rng = np.random.default_rng(12)
+    drift = np.zeros((40, 3))
+    for k in range(1, 40):
+        drift[k] = 0.8 * drift[k - 1] + 0.03 * rng.normal(size=3)
+    tasks = synthetic(rng, np.array([0.2, 0.0, -0.2]), 40, series=4, miss=0.0, drift=drift)
+    _, method = rate(tasks, day_of=monday, n_boot=0)
+    assert method["sigma_week"] ** 2 * (3 * 39) < 1.0
+    assert method["rho"] > 0.3
+
+
+def test_coverage_without_any_counted_task_has_no_value():
+    assert arena.coverage([(1, 1, 0, 0)], [(1, 1, "m", 0)])["m"] == Coverage(True, None)
+
+
+def test_combining_keeps_the_skip_counts_and_day_range():
+    skipped = build([(1, LOAD, {A: (1.0, 12), B: 2.0}), (1, BIKES, {A: 0.0, B: 1.0}),
+                     (2, LOAD, {A: 1.0, B: 2.0})])
+    empty = arena.pair_sums([], [], [], [], [], [])
+    joined = arena.combine_pair_sums([empty, skipped, empty])
+    assert (joined.skipped_points, joined.skipped_zero) == (1, ((1, BIKES, A, B),))
+    assert (joined.first_day, joined.last_day) == (0, 28)
+    assert arena.combine_pair_sums([skipped]).n_pairs == skipped.n_pairs
+    none = arena.combine_pair_sums([empty, empty])
+    assert (none.first_day, none.last_day) == (None, None)

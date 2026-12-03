@@ -1,4 +1,6 @@
 """Golden-value and edge-case tests for the pure SQL metric module."""
+from datetime import datetime, timedelta
+from decimal import Decimal
 from statistics import NormalDist
 
 import numpy as np
@@ -7,11 +9,15 @@ import pytest
 from app.services.forecast_metrics import (
     QUANTILE_LEVELS,
     assemble_quantile_forecasts,
+    clean_probabilistic_values,
+    compute_score_fields,
     compute_sql_fields,
+    context_scale,
     naive_scale,
     parse_probabilistic_values,
     quantile_loss,
     repair_crossing,
+    repair_point_quantiles,
     sql_score,
 )
 
@@ -290,3 +296,55 @@ def test_assemble_repairs_crossing_in_a_full_set_and_counts_the_timestamp():
     qf, has_q, levels_count, crossing = assemble_quantile_forecasts(np.array([5.0, 5.0]), [crossed, ordered])
     assert has_q is True and levels_count == 9 and crossing == 1
     assert _column(qf, 0) == values and _column(qf, 1) == values
+
+
+# --- gaps found by mutation testing ------------------------------------------
+
+
+def _dec(values):
+    return np.array([Decimal(str(v)) for v in values], dtype=object)
+
+
+def test_decimal_inputs_are_scored_as_floats():
+    # NUMERIC columns arrive as Decimal
+    y, p = [10.0, 12.0], [11.0, 11.0]
+    assert quantile_loss(_dec(y), _dec(p), 0.1).tolist() == pytest.approx(
+        quantile_loss(np.array(y), np.array(p), 0.1).tolist())
+    assert naive_scale(_dec(y), 9.0) == pytest.approx(2.0)
+    assert sql_score(_dec(y), {0.5: np.array(p)}, 1.0)[0] == pytest.approx(1.0)
+    fields = compute_score_fields(_dec(y), _dec(p), [None, None], 2.0, None)
+    assert (fields["rmse"], fields["mase"]) == (pytest.approx(1.0), pytest.approx(0.5))
+    qf, has_q, _, _ = assemble_quantile_forecasts(_dec(p), [None, None])
+    assert not has_q and qf[0.5].dtype == np.float64
+    repaired, _ = repair_crossing({0.1: _dec([2.0]), 0.9: _dec([1.0])})
+    assert repaired[0.1].dtype == np.float64
+
+
+def test_naive_scale_below_one_is_still_a_scale():
+    assert naive_scale(np.array([1.0, 2.0]), 1.25) == pytest.approx(0.5)
+
+
+def test_parse_skips_each_bad_key_and_keeps_going():
+    pv = {"median": 1.0, "q_0.1": 1.0, "0.1": 9.0, "q_0.2": "x", "q_0.3": float("inf"), "q_0.4": 4.0}
+    assert parse_probabilistic_values(pv) == {0.1: 1.0, 0.4: 4.0}
+
+
+def test_clean_drops_non_numeric_values_and_rejects_non_dicts():
+    assert clean_probabilistic_values({"q_0.1": "abc", "q_0.2": 2.0}) == ({"q_0.2": 2.0}, ["q_0.1"])
+    assert clean_probabilistic_values([("q_0.1", 1.0)]) == ({}, [])
+
+
+def test_repair_point_quantiles_fixes_two_crossed_levels():
+    assert repair_point_quantiles({"q_0.1": 5.0, "q_0.9": 1.0}) == ({"q_0.1": 1.0, "q_0.9": 5.0}, True)
+
+
+def test_repair_crossing_counts_every_crossed_timestamp():
+    assert repair_crossing({}) == ({}, 0)
+    qf = {0.1: np.array([5.0, 1.0, 4.0]), 0.9: np.array([3.0, 2.0, 0.0])}
+    assert repair_crossing(qf)[1] == 2
+
+
+def test_context_of_exactly_m_points_has_no_scale_even_with_a_lag_pair():
+    hour, t0 = timedelta(hours=1), datetime(2026, 1, 5)
+    assert context_scale([t0, t0 + 2 * hour], [1.0, 5.0], hour, m=2) == (None, 2, 2, 0)
+    assert context_scale([t0, t0 + 2 * hour], [1.0, 5.0], hour, m=1) == (None, 1, 2, 0)

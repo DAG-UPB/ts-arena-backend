@@ -380,7 +380,7 @@ class TestCopiesStayIdentical:
         found = {
             str(p.relative_to(REPO_ROOT))
             for p in REPO_ROOT.glob("*/**/logging_setup.py")
-            if "__pycache__" not in p.parts
+            if "__pycache__" not in p.parts and "mutants" not in p.parts
         }
         assert found == set(COPY_PATHS), (
             "the set of logging_setup.py copies changed; add the new one to COPY_PATHS "

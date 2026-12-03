@@ -1,0 +1,24 @@
+# Mutation testing only; the service is built from requirements.txt.
+# Run: uv run --with mutmut --with pytest --with pytest-asyncio --with-requirements requirements.txt mutmut run
+[tool.mutmut]
+source_paths = ["app/"]
+only_mutate = [
+    "app/services/forecast_metrics.py",
+    "app/services/arena_score.py",
+]
+# Tests that exercise the mutated modules; repo-layout tests do not run inside mutants/.
+pytest_add_cli_args_test_selection = [
+    "tests/test_arena_score.py",
+    "tests/test_arena_score_service.py",
+    "tests/test_forecast_metrics.py",
+    "tests/test_context_mase.py",
+    "tests/test_backfill_sql_scores.py",
+    "tests/test_forecast_scoring_service.py",
+    "tests/test_forecast_upload_validation.py",
+    "tests/test_rescale_forecast_scores.py",
+    "tests/test_rescore_missing_deciles.py",
+    "tests/test_scoring_sql_integration.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
