@@ -24,3 +24,4 @@ database
 !api-portal/app/scripts/migrations/
 !api-portal/app/scripts/migrations/*.sql
 mutants/
+api-portal/uv.lock
