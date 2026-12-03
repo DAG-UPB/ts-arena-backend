@@ -1,0 +1,104 @@
+name: Mutation testing
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "api-portal/app/**.py"
+      - "dashboard-api/app/**.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutation-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MUTMUT: uv run -q --with mutmut --with pytest --with pytest-asyncio --with-requirements requirements.txt mutmut
+
+jobs:
+  nightly:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        # data-portal imports its code as the package `src`, a name mutmut reserves for src layouts
+        service: [api-portal, dashboard-api]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.12"
+      - name: Run mutmut on the whole service
+        working-directory: ${{ matrix.service }}
+        run: $MUTMUT run --max-children "$(nproc)"
+      - name: Summary
+        if: always()
+        run: .github/scripts/mutmut-summary.sh ${{ matrix.service }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: mutmut-${{ matrix.service }}
+          path: |
+            ${{ matrix.service }}/mutmut-results.txt
+            ${{ matrix.service }}/mutants/**/*.meta
+          if-no-files-found: ignore
+
+  changed:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: api-portal
+            source: app
+          - service: dashboard-api
+            source: app
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Changed modules
+        id: modules
+        run: |
+          base=$(git merge-base "origin/${{ github.base_ref }}" HEAD)
+          modules=$(git diff --name-only --diff-filter=AMR "$base" HEAD -- \
+              "${{ matrix.service }}/${{ matrix.source }}/*.py" \
+            | grep -E '^[A-Za-z0-9_./-]+\.py$' \
+            | grep -v '/__init__\.py$' \
+            | sed "s|^${{ matrix.service }}/||; s|\.py\$||; s|/|.|g; s|\$|.*|" \
+            | paste -sd' ' - || true)
+          echo "modules=$modules" >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@v10
+        if: steps.modules.outputs.modules != ''
+        with:
+          python-version: "3.12"
+      - name: Run mutmut on the changed modules
+        if: steps.modules.outputs.modules != ''
+        working-directory: ${{ matrix.service }}
+        env:
+          MODULES: ${{ steps.modules.outputs.modules }}
+        run: |
+          set +e
+          $MUTMUT run --max-children "$(nproc)" $MODULES > ../mutmut.log 2>&1
+          status=$?
+          tail -n 5 ../mutmut.log
+          if [ $status -ne 0 ] && grep -q "nothing matches" ../mutmut.log; then
+            echo "The changed modules have no mutable functions." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          exit $status
+      - name: Summary
+        if: steps.modules.outputs.modules != ''
+        env:
+          MODULES: ${{ steps.modules.outputs.modules }}
+        run: .github/scripts/mutmut-summary.sh ${{ matrix.service }} $MODULES

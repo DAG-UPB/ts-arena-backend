@@ -1,6 +1,8 @@
 *.DS_Store
 .vscode/
-.github/
+.github/*
+!.github/workflows/
+!.github/scripts/
 .devcontainer/
 
 # Secret Management
@@ -24,4 +26,5 @@ database
 !api-portal/app/scripts/migrations/
 !api-portal/app/scripts/migrations/*.sql
 mutants/
-api-portal/uv.lock
+*/uv.lock
+mutmut-results.txt

@@ -1,0 +1,9 @@
+# Mutation testing only; the service is built from requirements.txt.
+# Run: uv run --with mutmut --with pytest --with pytest-asyncio --with-requirements requirements.txt mutmut run
+[tool.mutmut]
+source_paths = ["app/"]
+pytest_add_cli_args_test_selection = ["tests/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
