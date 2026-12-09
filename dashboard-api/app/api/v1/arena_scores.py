@@ -220,8 +220,9 @@ def get_arena_scores(
     - `coverage`: The smallest share, over the challenge definitions of the scope that have
       scored rounds since the model joined, of those rounds' tasks the model forecast on all
       of the task's points (0 to 1)
-    - `weeks_played`: Full weeks (7 days each) from the model's first to its last comparison
-      with other models in the scope
+    - `weeks_played`: Weeks that count toward a rank: full weeks (7 days each) from the
+      model's first to its last comparison with other models in the scope, at most the number
+      of calendar weeks with comparisons
     - `tasks_played`: Tasks (one series in one round) the model forecast on all of the task's
       points, also tasks no other model forecast
     - `rounds_played`: Rounds with at least one such task

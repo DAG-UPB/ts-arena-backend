@@ -187,7 +187,7 @@ def test_two_definitions_fold_into_the_running_example():
     for key, sums in aggregates.items():
         by_model = rated(sums, key)
         assert [round(by_model[m]["score"]) for m in (A, B, C)] == TOY_SCORES
-        assert [by_model[m]["weeks_played"] for m in (A, B, C)] == [16, 16, 4]
+        assert [by_model[m]["weeks_played"] for m in (A, B, C)] == [5, 5, 2]
         assert [by_model[m]["tasks_played"] for m in (A, B, C)] == [10, 10, 4]
         assert [by_model[m]["rounds_played"] for m in (A, B, C)] == [10, 10, 4]
         assert [by_model[m]["coverage"] for m in (A, B, C)] == [1.0, 1.0, 1.0]
