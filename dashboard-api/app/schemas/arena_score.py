@@ -74,7 +74,7 @@ class ArenaScoreRowSchema(ModelFieldsSchema):
         description="Smallest share, over the scope's challenge definitions with scored rounds since the model joined, of those rounds' tasks the model forecast on all of the task's points (0 to 1)",
     )
 
-    weeks_played: int = Field(..., description="Full weeks (7 days each) from the model's first to its last comparison in the scope")
+    weeks_played: int = Field(..., description="Weeks that count toward a rank: full weeks (7 days each) from the model's first to its last comparison in the scope, at most the calendar weeks with comparisons")
     tasks_played: int = Field(
         ..., description="Tasks (one series in one round) the model forecast on all of the task's points, including tasks no other model forecast"
     )
