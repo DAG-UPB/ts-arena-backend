@@ -181,7 +181,7 @@ def rate_group(
             "coverage": m.coverage,
             "tasks_played": tasks_played[m.model_id],
             "rounds_played": rounds_played[m.model_id],
-            "weeks_played": m.weeks,
+            "weeks_played": m.full_weeks,
             **dict.fromkeys(WINDOW_COLUMNS),
             **window.get((scope_type, scope_id, m.model_id), {}),
             "method": rating.method,
