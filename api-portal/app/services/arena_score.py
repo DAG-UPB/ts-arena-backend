@@ -13,6 +13,8 @@ of the fitted models.
 
 A task is one (round, series). The day and week of a round are those of its registration
 start: `day` is an integer UTC day number (days since 1970-01-01), weeks start on Monday.
+A model is ranked once it has PROVISIONAL_WEEKS full weeks from its first to its last day with a
+kept pair and kept pairs in as many calendar weeks; below that it is provisional.
 """
 from __future__ import annotations
 
@@ -27,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 POINTS_PER_UNIT = 100.0  # 100 points = factor e in error, 1 point ~ 1 % lower error
 TAU = 0.5  # coverage rule: share of a definition's tasks since a model joined
-PROVISIONAL_WEEKS = 4  # fewer weeks played: score and CI shown, no rank
+PROVISIONAL_WEEKS = 4  # fewer full or calendar weeks: score and CI shown, no rank
 BLOCK_DAYS = 28  # bootstrap block length
 N_BOOT = 200  # refits
 SEED = 0  # fixed seed of the block draws
@@ -86,7 +88,8 @@ class ModelRating:
     boot_upper: Optional[float]
     boot_refits: int  # refits the model was present in
     floor: Optional[float]  # half-width of the weekly floor, points
-    weeks: int
+    weeks: int  # calendar weeks with a kept pair
+    full_weeks: int  # full 7-day periods from the first to the last day with a kept pair
     evidence: float
     coverage: Optional[float]
     provisional: bool
@@ -336,6 +339,15 @@ def _weeks_played(i, j, week, n) -> np.ndarray:
     return np.bincount(key // span, minlength=n)
 
 
+def _full_weeks(i, j, day, n) -> np.ndarray:
+    model, days = np.concatenate([i, j]), np.tile(day, 2)
+    first = np.full(n, np.iinfo(np.int64).max)
+    last = np.full(n, np.iinfo(np.int64).min)
+    np.minimum.at(first, model, days)
+    np.maximum.at(last, model, days)
+    return np.where(last >= first, (last - first + 1) // 7, 0)
+
+
 def _week_strengths(i, j, week, w, wy, theta, n):
     """Strength each (model, week) implies on its own, others held at theta.
 
@@ -476,6 +488,7 @@ def rate_scope(
     week = (pairs.day + 3) // 7
     evidence = np.bincount(ii, pairs.w, n_all) + np.bincount(jj, pairs.w, n_all)
     weeks_all = _weeks_played(ii, jj, week, n_all) if n_all else np.zeros(0, np.int64)
+    full_weeks_all = _full_weeks(ii, jj, pairs.day, n_all) if n_all else np.zeros(0, np.int64)
 
     # the largest connected group is fitted: most models, then most evidence
     fitted = np.zeros(n_all, dtype=bool)
@@ -541,7 +554,7 @@ def rate_scope(
     ci_lo = ci_hi = None
     if half is not None:
         ci_lo, ci_hi = np.fmin(lo_boot, theta - half), np.fmax(hi_boot, theta + half)
-    fit_weeks = weeks_all[fitted]
+    fit_weeks = np.minimum(weeks_all[fitted], full_weeks_all[fitted])
     fit_covered = np.array([m == reference or covered[m].covered for m in fitted_ids], dtype=bool)
     ranked = (fit_weeks >= PROVISIONAL_WEEKS) & fit_covered & ~is_ref if half is not None else np.zeros(n, bool)
     best, worst = np.zeros(n, np.int64), np.zeros(n, np.int64)
@@ -560,6 +573,7 @@ def rate_scope(
         k = position.get(m)
         common = dict(model_id=m, coverage=covered[m].value, low_coverage=not covered[m].covered,
                       weeks=int(weeks_all[k]) if k is not None else 0,
+                      full_weeks=int(full_weeks_all[k]) if k is not None else 0,
                       evidence=float(evidence[k]) if k is not None else 0.0)
         if m not in slot:
             rows.append(ModelRating(

@@ -63,7 +63,7 @@ class ArenaScoreRowSchema(ModelFieldsSchema):
         None, description="rank_worst among the ranked models of the same track. Null unless ranked"
     )
 
-    provisional: bool = Field(..., description="Fewer than provisional_weeks weeks played: score and interval are shown, no rank")
+    provisional: bool = Field(..., description="Fewer than provisional_weeks full weeks, or comparisons in fewer calendar weeks: score and interval are shown, no rank")
     low_coverage: bool = Field(
         ...,
         description="Not enough of the scope's tasks forecast since the model joined (less than coverage_tau for some definition, or no scored round of some definition yet): no rank",
@@ -74,7 +74,7 @@ class ArenaScoreRowSchema(ModelFieldsSchema):
         description="Smallest share, over the scope's challenge definitions with scored rounds since the model joined, of those rounds' tasks the model forecast on all of the task's points (0 to 1)",
     )
 
-    weeks_played: int = Field(..., description="Calendar weeks in which the model was compared with other models")
+    weeks_played: int = Field(..., description="Full weeks (7 days each) from the model's first to its last comparison in the scope")
     tasks_played: int = Field(
         ..., description="Tasks (one series in one round) the model forecast on all of the task's points, including tasks no other model forecast"
     )

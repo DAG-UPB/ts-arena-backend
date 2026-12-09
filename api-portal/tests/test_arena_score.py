@@ -123,6 +123,7 @@ def test_toy_scores_weeks_and_evidence():
     assert sum(rows[m].theta for m in (A, B, C)) == pytest.approx(0.0, abs=1e-9)
     assert [round(rows[m].score) for m in (A, B, C)] == [-2, -14, 16]
     assert [rows[m].weeks for m in (A, B, C)] == [5, 5, 2]
+    assert [rows[m].full_weeks for m in (A, B, C)] == [16, 16, 4]
     assert [rows[m].evidence for m in (A, B, C)] == pytest.approx([10.0, 10.0, 4.0])
     assert method["fit_max_grad"] <= arena.GTOL and method["refit_max_grad"] <= arena.GTOL
 
@@ -630,13 +631,26 @@ def test_intervals_widen_as_weeks_get_fewer():
     assert width[3] > width[4] > width[0]
 
 
-def test_four_weeks_are_ranked_three_are_provisional():
+def test_ranked_from_four_full_weeks_and_four_calendar_weeks():
     rng = np.random.default_rng(8)
     tasks = synthetic(rng, np.array([0.3, 0.0, -0.3, 0.1, 0.2]), weeks=30, series=6, miss=0.0, noise=0.3)
-    rows, _ = rate(without(without(tasks, 3, set(range(26))), 4, set(range(27))), day_of=monday)
-    assert (rows[3].weeks, rows[4].weeks) == (4, 3)
+    rows, _ = rate(without(without(tasks, 3, set(range(25))), 4, set(range(26))), day_of=monday)
+    assert (rows[3].weeks, rows[3].full_weeks) == (5, 4)  # five Mondays span 29 days
+    assert (rows[4].weeks, rows[4].full_weeks) == (4, 3)  # four Mondays span 22 days
     assert not rows[3].provisional and rows[3].rank_best is not None
     assert rows[4].provisional and rows[4].rank_best is None
+
+
+def test_a_model_joining_late_in_a_week_needs_28_days():
+    rng = np.random.default_rng(8)
+    daily = synthetic(rng, np.array([0.3, 0.0, -0.3, 0.1, 0.2]), weeks=37, series=6, miss=0.0, noise=0.3)
+    late = without(daily, 4, set(range(9)))  # day 4 is a Monday, day 9 a Saturday
+    rows, _ = rate([t for t in late if t[0] <= 35], day_of=lambda r: r)
+    assert (rows[4].weeks, rows[4].full_weeks) == (5, 3)  # days 9 to 35
+    assert rows[4].provisional and rows[4].rank_best is None
+    rows, _ = rate(late, day_of=lambda r: r)
+    assert (rows[4].weeks, rows[4].full_weeks) == (5, 4)  # days 9 to 36
+    assert not rows[4].provisional and rows[4].rank_best is not None
 
 
 # ---------------------------------------------------------------- guards

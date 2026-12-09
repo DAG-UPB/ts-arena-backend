@@ -208,8 +208,9 @@ def get_arena_scores(
       among the ranked models of the same track only. `null` where `rank_best` is `null`
 
     *Status:*
-    - `provisional`: The model has fewer than `provisional_weeks` weeks played. Score and
-      interval are shown, but there is no rank
+    - `provisional`: The model has fewer than `provisional_weeks` full weeks played, or was
+      compared in fewer than `provisional_weeks` calendar weeks. Score and interval are
+      shown, but there is no rank
     - `low_coverage`: The model has not forecast enough of the scope's tasks since it
       joined: less than `coverage_tau` of the tasks of some challenge definition, or no
       scored round of some definition yet. There is no rank. Score and interval are still
@@ -219,7 +220,8 @@ def get_arena_scores(
     - `coverage`: The smallest share, over the challenge definitions of the scope that have
       scored rounds since the model joined, of those rounds' tasks the model forecast on all
       of the task's points (0 to 1)
-    - `weeks_played`: Calendar weeks in which the model was compared with other models
+    - `weeks_played`: Full weeks (7 days each) from the model's first to its last comparison
+      with other models in the scope
     - `tasks_played`: Tasks (one series in one round) the model forecast on all of the task's
       points, also tasks no other model forecast
     - `rounds_played`: Rounds with at least one such task
