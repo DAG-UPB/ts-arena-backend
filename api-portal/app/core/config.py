@@ -48,6 +48,8 @@ class Config:
     CHALLENGE_SCHEDULE_FILE = os.getenv("CHALLENGE_SCHEDULE_FILE", "app/configs/challenge_schedules.yaml")
     # Daily Arena Score job: on only for 1, true or yes
     ARENA_SCORE_JOB_ENABLED = os.getenv("ARENA_SCORE_JOB_ENABLED", "").strip().lower() in ("1", "true", "yes")
+    # Legacy ELO ranking job (superseded by the Arena Score): on only for 1, true or yes
+    ELO_JOB_ENABLED = os.getenv("ELO_JOB_ENABLED", "").strip().lower() in ("1", "true", "yes")
 
     @classmethod
     def validate_config(cls) -> bool:
