@@ -55,6 +55,7 @@ STALL_RESTART_COOLDOWN_SECONDS = 3600.0
 RESTART_RETRY_INTERVAL_SECONDS = 60.0
 
 ARENA_SCORE_SCHEDULE_ID = "periodic_arena_score_calculation"
+ELO_SCHEDULE_ID = "periodic_elo_ranking_calculation"
 
 
 class ChallengeScheduler:
@@ -210,6 +211,8 @@ class ChallengeScheduler:
         This runs in a background task so the application can become healthy
         and respond to requests while ELO calculations run.
         """
+        if not Config.ELO_JOB_ENABLED:
+            return
         try:
             # Small delay to let the application fully start
             await asyncio.sleep(5)
@@ -543,13 +546,22 @@ class ChallengeScheduler:
 
     async def schedule_periodic_elo_calculation(self) -> None:
         """
-        Schedules the periodic ELO ranking calculation job.
+        Schedules the periodic ELO ranking calculation job while ELO_JOB_ENABLED is on.
         Runs 4x daily at 00:00, 06:00, 12:00, 18:00 UTC to calculate
-        bootstrapped ELO ratings for all models.
+        bootstrapped ELO ratings for all models. With the flag off, removes its schedule.
         """
         # Note: _ensure_started() is not called here to avoid recursion
         # This method is only called from start() after the scheduler is already started
-        
+
+        if not Config.ELO_JOB_ENABLED:
+            try:
+                # The data store keeps schedules across restarts, so drop one left from when the flag was on
+                await self.scheduler.remove_schedule(ELO_SCHEDULE_ID)
+                self.logger.info("ELO job disabled (ELO_JOB_ENABLED is off)")
+            except Exception as e:
+                self.logger.exception(f"Failed to remove the ELO schedule: {e}")
+            return
+
         try:
             # Run 4x daily at fixed hours: 00:00, 06:00, 12:00, 18:00 UTC
             await self.scheduler.configure_task(
@@ -566,7 +578,7 @@ class ChallengeScheduler:
             await self.scheduler.add_schedule(
                 func_or_task_id=periodic_elo_ranking_calculation_job,
                 trigger=CronTrigger(hour="0,6,12,18", minute="0"),
-                id="periodic_elo_ranking_calculation",
+                id=ELO_SCHEDULE_ID,
                 coalesce=CoalescePolicy.latest,
                 misfire_grace_time=3600,
                 conflict_policy=ConflictPolicy.replace,
@@ -615,7 +627,7 @@ class ChallengeScheduler:
         """
         Schedules the daily participation check (backend #92).
 
-        Runs at 04:30 UTC — after the 00:00 ELO run and outside every definition's
+        Runs at 04:30 UTC, outside every definition's
         registration window (the earliest opens at 04:45), so the check never reads a
         round whose window is still filling up.
         """

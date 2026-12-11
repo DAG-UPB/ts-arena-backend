@@ -176,6 +176,7 @@ def test_startup_elo_check_skips_when_scheduler_has_the_job(sched, monkeypatch):
         assert task_id == "app.scheduler.jobs:periodic_elo_ranking_calculation_job"
         return True
 
+    monkeypatch.setattr(scheduler_module.Config, "ELO_JOB_ENABLED", True)
     monkeypatch.setattr(scheduler_module, "startup_elo_check_job", fake_job)
     monkeypatch.setattr(scheduler_module, "has_job_for_task", fake_has_job)
     monkeypatch.setattr(scheduler_module.asyncio, "sleep", _no_sleep)
@@ -195,6 +196,7 @@ def test_startup_elo_check_runs_when_scheduler_has_nothing(sched, monkeypatch):
     async def fake_has_job(database_url, task_id, logger=None):
         return False
 
+    monkeypatch.setattr(scheduler_module.Config, "ELO_JOB_ENABLED", True)
     monkeypatch.setattr(scheduler_module, "startup_elo_check_job", fake_job)
     monkeypatch.setattr(scheduler_module, "has_job_for_task", fake_has_job)
     monkeypatch.setattr(scheduler_module.asyncio, "sleep", _no_sleep)
@@ -202,6 +204,27 @@ def test_startup_elo_check_runs_when_scheduler_has_nothing(sched, monkeypatch):
     asyncio.run(sched._delayed_startup_elo_check())
 
     assert ran == [True]
+
+
+def test_startup_elo_check_does_nothing_while_the_elo_job_is_off(sched, monkeypatch):
+    """With ELO_JOB_ENABLED off, the startup check neither looks for a job nor runs one."""
+    ran = []
+
+    async def fake_job():
+        ran.append("job")
+
+    async def fake_has_job(database_url, task_id, logger=None):
+        ran.append("lookup")
+        return False
+
+    monkeypatch.setattr(scheduler_module.Config, "ELO_JOB_ENABLED", False)
+    monkeypatch.setattr(scheduler_module, "startup_elo_check_job", fake_job)
+    monkeypatch.setattr(scheduler_module, "has_job_for_task", fake_has_job)
+    monkeypatch.setattr(scheduler_module.asyncio, "sleep", _no_sleep)
+
+    asyncio.run(sched._delayed_startup_elo_check())
+
+    assert ran == []
 
 
 def test_healthy_scheduler_never_writes(sched, repair_calls):
